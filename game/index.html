@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterforge — a word game of hot letters</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⚒</span>
+      <div>
+        <h1>LETTERFORGE</h1>
+        <p class="tagline">Forge words. Mind the heat.</p>
+      </div>
+    </div>
+    <div class="scorebox">
+      <div class="score"><span class="label">SCORE</span><span id="score">0</span></div>
+      <div class="score"><span class="label">ROUND</span><span id="round">1 / 8</span></div>
+      <div class="score"><span class="label">WORDS LEFT</span><span id="attempts">3</span></div>
+    </div>
+  </header>
+
+  <section id="commission" class="commission" aria-live="polite">
+    <span class="commission-kicker">COMMISSION</span>
+    <span id="commission-text">Forge a word…</span>
+    <span id="commission-reward" class="commission-reward">Meet it: score ×2</span>
+  </section>
+
+  <main class="board-area">
+    <div id="board" class="board" role="grid" aria-label="Letter board"></div>
+
+    <div class="wordbar">
+      <div id="current-word" class="current-word" aria-live="polite"><span class="placeholder">Trace letters on the board…</span></div>
+      <div class="word-actions">
+        <button id="btn-forge" class="btn btn-forge" type="button">⚒ FORGE</button>
+        <button id="btn-clear" class="btn btn-clear" type="button">Clear</button>
+      </div>
+    </div>
+
+    <p id="message" class="message" aria-live="polite"></p>
+
+    <div class="panels">
+      <section class="panel">
+        <h2>Forged this game</h2>
+        <ol id="history" class="history"></ol>
+        <p id="history-empty" class="muted">No words forged yet. Your first word sets the forge alight.</p>
+      </section>
+      <section class="panel heat-key">
+        <h2>How the heat works</h2>
+        <ul class="heat-list">
+          <li><span class="dot heat-0"></span> Cool — worth its face value</li>
+          <li><span class="dot heat-1"></span> Warm — ×2 points</li>
+          <li><span class="dot heat-2"></span> Hot — ×3 points</li>
+          <li><span class="dot heat-3"></span> White-hot — ×4, quenches to cool (+5)</li>
+        </ul>
+        <p class="muted">A fresh batch of letters drops in at the start of every round.</p>
+        <button id="btn-howto" class="btn btn-ghost" type="button">How to play</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Keyboard: trace with mouse or touch · <kbd>Enter</kbd> forge · <kbd>Backspace</kbd> undo · <kbd>Esc</kbd> clear</span>
+    <span>Letterforge — an original word game for make.fun</span>
+  </footer>
+</div>
+
+<div id="overlay-howto" class="overlay" hidden>
+  <div class="card">
+    <h2>How to play Letterforge</h2>
+    <ol class="rules">
+      <li><b>Trace a word.</b> Click or drag through touching letters on the board — up, down, sideways or diagonal. Each tile can be used once per word. Words need at least 3 letters, must be in the wordbook, and each word can be forged only once per game.</li>
+      <li><b>Hot letters pay more.</b> Every letter you forge gains heat. Warm letters are worth ×2, hot ×3, white-hot ×4. Use a white-hot letter once more and it <em>quenches</em> — back to cool, with a +5 bonus.</li>
+      <li><b>Meet the commission.</b> Each round names a word length and a letter it must contain. Forge a word that fits and the whole word scores double. You get 3 words per round.</li>
+      <li><b>Eight rounds.</b> Fresh letters drop in at the start of every round. After round 8 your total decides your rank: Apprentice, Journeyman, Master Smith or Legend of the Forge.</li>
+    </ol>
+    <p class="muted">Tip: long words through hot tiles are where the big scores live — but a white-hot tile you never quench is points left cooling on the anvil.</p>
+    <button id="btn-close-howto" class="btn btn-forge" type="button">Start forging</button>
+  </div>
+</div>
+
+<div id="overlay-round" class="overlay" hidden>
+  <div class="card">
+    <h2 id="round-title">Round complete</h2>
+    <p id="round-summary" class="big"></p>
+    <p id="round-detail" class="muted"></p>
+    <button id="btn-next-round" class="btn btn-forge" type="button">Next round</button>
+  </div>
+</div>
+
+<div id="overlay-end" class="overlay" hidden>
+  <div class="card">
+    <h2>The forge cools</h2>
+    <p class="big">Final score: <strong id="final-score">0</strong></p>
+    <p id="final-rank" class="rank"></p>
+    <p id="final-detail" class="muted"></p>
+    <ol id="final-history" class="history"></ol>
+    <button id="btn-again" class="btn btn-forge" type="button">Forge again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
